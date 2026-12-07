@@ -38,6 +38,8 @@ Start Claude Code with the channel enabled. It shows a confirmation screen, and 
 claude --dangerously-load-development-channels server:wechat-mac
 ```
 
+It works with the macOS and the Linux wechat-cli. The server keeps its delivery cursor in wechat-cli's data folder: `~/Library/Application Support/wechat-cli` on macOS, `~/.local/share/wechat-cli` on Linux, or `WECHAT_CLI_DATA_DIR` if you set it for both. On Linux, point `WECHAT_CLI` at `linux/wechat-cli`.
+
 Other MCP clients can use the tools, and `wechat_events` in place of channel push.
 
 ## Tools
@@ -55,7 +57,7 @@ Other MCP clients can use the tools, and `wechat_events` in place of channel pus
 
 ## Push
 
-Every message from someone else is pushed as `<channel source="wechat-mac" chat="..." sender="...">`. Your own messages are never pushed, so Claude doesn't answer itself. Gap events aren't pushed, but `wechat_events` returns them.
+Every message from someone else is pushed as `<channel source="<server name>" chat="..." sender="...">`. Your own messages are never pushed, so Claude doesn't answer itself. Gap events aren't pushed, but `wechat_events` returns them.
 
 To push only some chats, set `WECHAT_PUSH_CHATS` to a JSON array of exact names. This doesn't limit who Claude can message.
 
